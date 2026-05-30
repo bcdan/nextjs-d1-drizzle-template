@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "app_db",
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID",
+      "migrations_dir": "./src/db/migrations"
+    }
+  ]
+  // Required secrets — set with: wrangler secret put <NAME>
+  //   JWT_SECRET  — 32-byte random string (openssl rand -base64 32)
+  //
+  // For local dev, add to .dev.vars (never commit that file).
+}
